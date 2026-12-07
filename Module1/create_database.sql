@@ -1,7 +1,16 @@
 -- Customers table
 
+DROP TABLE IF EXISTS order_items;
+DROP TABLE IF EXISTS orders;
+DROP TABLE IF EXISTS products;
+DROP TABLE IF EXISTS categories;
+DROP TABLE IF EXISTS suppliers;
+DROP TABLE IF EXISTS customers;
+
+
+
 CREATE TABLE customers (
-  customer_id INTEGER,
+  customer_id INTEGER PRIMARY KEY,
   first_name VARCHAR(255),
   last_name VARCHAR(255),
   email VARCHAR(255),
@@ -11,6 +20,7 @@ CREATE TABLE customers (
   signup_date DATE,
   is_active BOOLEAN
 );
+
 
 
 INSERT INTO customers (customer_id, first_name, last_name, email, phone, city, state, signup_date, is_active) VALUES
@@ -40,16 +50,17 @@ INSERT INTO customers (customer_id, first_name, last_name, email, phone, city, s
 -- products table 
 
 CREATE TABLE products (
-  product_id INTEGER,
+  product_id INTEGER PRIMARY KEY,
   product_name VARCHAR(255),
-  category_id INTEGER,
-  supplier_id INTEGER,
+  category_id INTEGER REFERENCES categories(category_id),
+  supplier_id INTEGER REFERENCES suppliers(supplier_id),
   price DECIMAL(12,2),
   cost DECIMAL(12,2),
   quantity_on_hand INTEGER,
   reorder_level INTEGER,
   discontinued BOOLEAN
 );
+
 
 INSERT INTO products (product_id, product_name, category_id, supplier_id, price, cost, quantity_on_hand, reorder_level, discontinued) VALUES
   (1, 'Fiddle-Leaf Fig', 1, 1, 32.00, 18.00, 14, 10, FALSE),
@@ -81,9 +92,10 @@ INSERT INTO products (product_id, product_name, category_id, supplier_id, price,
 
 -- categories table
 CREATE TABLE categories (
-  category_id INTEGER,
+  category_id INTEGER PRIMARY KEY,
   category_name VARCHAR(255)
 );
+
 
 INSERT INTO categories (category_id, category_name) VALUES
   (1, 'Houseplants'),
@@ -99,13 +111,14 @@ INSERT INTO categories (category_id, category_name) VALUES
 -- orders table
 
 CREATE TABLE orders (
-  order_id INTEGER,
-  customer_id INTEGER,
+  order_id INTEGER PRIMARY KEY,
+  customer_id INTEGER REFERENCES customers(customer_id),
   order_date DATE,
   shipped_date DATE,
   status VARCHAR(255),
   coupon_code VARCHAR(255)
 );
+
 
 INSERT INTO orders (order_id, customer_id, order_date, shipped_date, status, coupon_code) VALUES
   (1, 1, '2024-03-02', '2024-03-04', 'shipped', 'SPRING10'),
@@ -136,12 +149,13 @@ INSERT INTO orders (order_id, customer_id, order_date, shipped_date, status, cou
 -- order_items table
 
 CREATE TABLE order_items (
-  order_item_id INTEGER,
-  order_id INTEGER,
-  product_id INTEGER,
+  order_item_id INTEGER PRIMARY KEY,
+  order_id INTEGER REFERENCES orders(order_id),
+  product_id INTEGER REFERENCES products(product_id),
   quantity INTEGER,
   unit_price DECIMAL(12,2)
 );
+
 
 INSERT INTO order_items (order_item_id, order_id, product_id, quantity, unit_price) VALUES
   (1, 1, 1, 1, 32.00),
@@ -198,11 +212,11 @@ INSERT INTO order_items (order_item_id, order_id, product_id, quantity, unit_pri
 -- suppliers table
 
 CREATE TABLE suppliers (
-  supplier_id INTEGER,
+  supplier_id INTEGER PRIMARY KEY,
   supplier_name VARCHAR(255),
   contact_email VARCHAR(255),
   state VARCHAR(255)
-);
+
 
 INSERT INTO suppliers (supplier_id, supplier_name, contact_email, state) VALUES
   (1, 'GreenLeaf Wholesale', 'orders@greenleaf.example', 'CA'),
