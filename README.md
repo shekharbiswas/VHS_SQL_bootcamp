@@ -21,3 +21,8 @@ Learning is fully hands-on and project-oriented. No prior programming or databas
 ## Requirements
 
 - Laptop with internet access
+
+
+## Videos
+
+- [link](https://drive.google.com/drive/folders/1CEPg9oE44YFEX6znOJlb93qdijfO7e36)
